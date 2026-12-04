@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const projectsPublished: boolean = false;
+export const projectsPublished: boolean = true;
 export const projectsVisible = projectsPublished || process.env.NODE_ENV === "development" || process.env.VEYON_PROJECTS_PREVIEW === "1";
 
 export const projectsUrl = "https://theveyon.com/projects";
