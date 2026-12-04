@@ -9,7 +9,7 @@ import Hero3D from "./Hero3D";
 
 const lines = ["Engineering", "Smarter", "Industries."];
 
-export default function Hero() {
+export default function Hero({ showProjects }: { showProjects: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]); // subtle parallax
@@ -41,9 +41,11 @@ export default function Hero() {
             <Link href="/contact" className="group inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lg">
               Request a Quote <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
             </Link>
-            <Link href="/projects" className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10">
-              View Projects
-            </Link>
+            {showProjects && (
+              <Link href="/projects" className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10">
+                View Projects
+              </Link>
+            )}
           </m.div>
         </m.div>
 

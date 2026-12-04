@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
-import { navLinks } from "@/data/navigation";
+import { navLinks, projectsNavLink } from "@/data/navigation";
+import { projectsVisible } from "@/lib/projects";
 import { serviceGroups, industries } from "@/data/services";
 import { stats } from "@/data/stats";
 import { company } from "@/data/company";
@@ -11,7 +12,11 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
 export default function Footer() {
   const [software, industrial] = serviceGroups;
-  const companyLinks = [...navLinks, { href: "/contact", label: "Contact" }];
+  const companyLinks = [
+    ...navLinks,
+    ...(projectsVisible ? [projectsNavLink] : []),
+    { href: "/contact", label: "Contact" },
+  ];
 
   return (
     <footer className="relative overflow-hidden bg-primary text-white">

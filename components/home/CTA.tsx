@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { company } from "@/data/company";
+import { projectsVisible } from "@/lib/projects";
 import { ArrowRight, Cpu, MapPin, Target } from "lucide-react";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -8,7 +10,12 @@ const points = [
   { icon: MapPin, text: "Coimbatore, Tamil Nadu" },
 ];
 
-export default function CTA() {
+export default function CTA({
+  title = "Planning an automation project?",
+  text = "Tell us what is slowing your plant or business down. Our engineers will help you find the right solution.",
+  showProjectsLink = projectsVisible,
+  showPhone = false,
+}: { title?: string; text?: string; showProjectsLink?: boolean; showPhone?: boolean } = {}) {
   return (
     <section className="bg-background px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <Reveal className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl bg-gradient-to-br from-primary via-primary to-secondary p-8 text-white shadow-2xl shadow-primary/25 sm:p-12 lg:p-16">
@@ -35,10 +42,10 @@ export default function CTA() {
             <span className="h-0.5 w-8 bg-accent" /> Let&apos;s work together
           </p>
           <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-            Planning an automation project?
+            {title}
           </h2>
           <p className="mt-4 text-base text-white/80 sm:text-lg">
-            Tell us what is slowing your plant or business down. Our engineers will help you find the right solution.
+            {text}
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -49,12 +56,19 @@ export default function CTA() {
               Request a Quote
               <ArrowRight size={18} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center rounded-md border border-white/40 px-7 py-3.5 font-semibold transition hover:border-accent hover:bg-white/10"
-            >
-              View Our Projects
-            </Link>
+            {showProjectsLink && (
+              <Link
+                href="/projects"
+                className="inline-flex items-center justify-center rounded-md border border-white/40 px-7 py-3.5 font-semibold transition hover:border-accent hover:bg-white/10"
+              >
+                View Our Projects
+              </Link>
+            )}
+            {showPhone && company.phone && (
+              <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="inline-flex items-center justify-center rounded-md border border-white/40 px-7 py-3.5 font-semibold hover:border-accent hover:text-accent">
+                Call {company.phone}
+              </a>
+            )}
           </div>
 
           <ul className="mt-8 flex flex-col gap-3 border-t border-white/10 pt-6 text-sm text-white/80 sm:flex-row sm:flex-wrap sm:gap-x-8">

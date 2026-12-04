@@ -1,12 +1,90 @@
 import type { Project } from "@/types";
 
-// Add only genuine completed projects. Put photos in /public/images/projects/.
-export const projects: Project[] = [
-  // {
-  //   slug: "foundry-melting-monitoring",
-  //   title: "Foundry melting monitoring",
-  //   industry: "Foundries",
-  //   summary: "Describe the real project here.",
-  //   image: "/images/projects/foundry.jpg",
-  // },
+export const portfolio = {
+  heading: "Engineering Automation. Delivering Results.",
+  description: "Explore completed industrial automation projects across surface treatment, metal finishing, foundry and automotive equipment. The engineering scope spans PLC programming, control panel development, machine automation, electrical integration and commissioning.",
+  closingHeading: "Turning Industrial Challenges into Intelligent Automation Solutions.",
+  closingText: "From individual machines to complete plant integration, we deliver practical automation solutions designed around industrial requirements. Contact us to discuss your next project.",
+};
+
+export const projects: readonly Project[] = [
+  {
+    slug: "ced-plant-automation",
+    title: "CED Plant Automation",
+    industry: "Surface treatment & automotive coating",
+    summary: "PLC-based control and electrical integration across four CED plants.",
+    delivery: "4 plants",
+    statistic: "4 CED plants",
+    overview: "CED (cathodic electrodeposition) plant automation was successfully completed across four industrial facilities. The engineering scope focused on PLC-based process control, electrical integration and commissioning.",
+    scope: [
+      "PLC control panel design and development",
+      "PLC programming and process sequence development",
+      "HMI integration and operator interface",
+      "Industrial electrical field wiring",
+      "Testing and commissioning",
+    ],
+    outcome: "Four CED plant automation implementations were successfully completed, supporting coordinated process operation.",
+    services: ["plc-automation", "industrial-communication"],
+    galleries: [
+      { label: "CED site 1", images: [] },
+      { label: "CED site 2", images: [] },
+      { label: "CED site 3", images: [] },
+      { label: "CED site 4", images: [] },
+    ],
+  },
+  {
+    slug: "zinc-nickel-electroplating",
+    title: "Zinc-Nickel Electroplating",
+    industry: "Metal finishing",
+    summary: "Integrated plating process control and automated material handling.",
+    delivery: "1 plant",
+    statistic: "1 electroplating plant",
+    overview: "The project focused on integrated control of the zinc-nickel electroplating process, including production and rework sequences, tank selection and material handling.",
+    scope: [
+      "PLC control panel development, programming and HMI integration",
+      "General production and rework cycle logic",
+      "Dynamic plating tank selection and transporter pick-and-place control",
+      "Three transporter and barrel panel integration",
+      "Six heater panels, field wiring and temperature controller integration",
+      "Testing and commissioning",
+    ],
+    outcome: "The plant automation implementation was successfully completed, integrating process sequencing and material handling control.",
+    services: ["plc-automation", "industrial-communication"],
+  },
+  {
+    slug: "core-shooter-automation",
+    title: "Vertical & Horizontal Core Shooter Automation",
+    industry: "Foundry & manufacturing",
+    summary: "Machine sequence and operator control across ten core shooter machines.",
+    delivery: "10 machines",
+    statistic: "10 core shooter machines",
+    overview: "Automation was implemented for ten vertical and horizontal core shooter machines, focusing on machine sequences and operator control across different machine configurations.",
+    scope: [
+      "PLC programming and machine sequence development",
+      "HMI integration and automatic/manual operating modes",
+      "Input/output integration and pneumatic sequence coordination",
+      "Machine interlocking and safety logic",
+      "Testing, debugging and commissioning",
+    ],
+    outcome: "Automation implementation was successfully completed across ten core shooter machines.",
+    services: ["plc-automation"],
+  },
+  {
+    slug: "automatic-car-wash",
+    title: "Automatic Car Wash Automation",
+    industry: "Automotive equipment",
+    summary: "Automated washing sequences and coordinated machine control for two machines.",
+    delivery: "2 machines",
+    statistic: "2 automatic car wash machines",
+    overview: "Automation was developed for two automatic car wash machines, coordinating machine movements, sensor feedback and vehicle washing sequences.",
+    scope: [
+      "PLC programming and HMI development",
+      "Automatic washing sequence and X/Y-axis movement control",
+      "Radar, ultrasonic and proximity sensor integration",
+      "Motor and actuator control, audio and visual alarms",
+      "Machine interlocking, testing and commissioning",
+    ],
+    outcome: "Two automatic car wash machine control systems were successfully completed.",
+    services: ["plc-automation", "industrial-communication"],
+  },
 ];

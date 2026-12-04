@@ -5,14 +5,20 @@ import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import * as m from "framer-motion/m";
 import { Menu, X } from "lucide-react";
-import { navLinks } from "@/data/navigation";
+import { navLinks, projectsNavLink } from "@/data/navigation";
 import { ease } from "@/lib/motion";
 import Image from "next/image";
 
-export default function Header() {
+export default function Header({ showProjects }: { showProjects: boolean }) {
+  const links = showProjects ? [...navLinks, projectsNavLink] : navLinks;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (pathname !== menuPath) {
+    setMenuPath(pathname);
+    setOpen(false);
+  }
   const solid = scrolled || open || pathname !== "/"; // transparent only over the home hero
 
   useEffect(() => {
@@ -21,8 +27,6 @@ export default function Header() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   return (
     <header
@@ -45,7 +49,7 @@ export default function Header() {
 </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main">
-          {navLinks.map((l) => (
+          {links.map((l) => (
             <Link key={l.href} href={l.href} className="group relative py-1 text-sm">
               {l.label}
               <span className="absolute inset-x-0 -bottom-0.5 h-0.5 origin-left scale-x-0 bg-accent transition-transform duration-300 group-hover:scale-x-100" />
@@ -73,12 +77,12 @@ export default function Header() {
             aria-label="Mobile"
           >
             <div className="px-4 pb-5">
-              {navLinks.map((l, i) => (
+              {links.map((l, i) => (
                 <m.div key={l.href} initial={{ opacity: 0, x: -12 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.05 * i, duration: 0.3 }}>
-                  <Link href={l.href} className="block border-b border-white/10 py-3">{l.label}</Link>
+                  <Link href={l.href} onClick={() => setOpen(false)} className="block border-b border-white/10 py-3">{l.label}</Link>
                 </m.div>
               ))}
-              <Link href="/contact" className="mt-4 block rounded-md bg-accent py-3 text-center font-semibold text-primary">Get a Quote</Link>
+              <Link href="/contact" onClick={() => setOpen(false)} className="mt-4 block rounded-md bg-accent py-3 text-center font-semibold text-primary">Get a Quote</Link>
             </div>
           </m.nav>
         )}

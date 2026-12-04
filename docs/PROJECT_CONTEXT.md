@@ -1,0 +1,78 @@
+# VEYON Website — Existing Project Context
+
+## Project Background
+
+The official company website was developed for VEYON AUTOMATION & IIoT, an industrial automation and IIoT company based in Coimbatore, Tamil Nadu.
+
+The website uses a modern industrial design with green and yellow branding.
+
+## Technical History
+
+- Next.js App Router with React and TypeScript.
+- Previously reported Next.js version: 16.4.6.
+- Previously reported OpenNext Cloudflare version: 1.20.17.
+- Cloudflare Workers hosting.
+- Worker name: veyon-website.
+- Production website: https://theveyon.com.
+- Worker URL: https://veyon-website.veyon.workers.dev.
+- Deployment command: npm run deploy.
+- GitHub-based source control.
+- Previously referenced GitHub repository: Prabhakaran811/veyonweb-site.
+
+Verify the current repository URL, installed versions and deployment configuration from the actual source code.
+
+## Existing Pages
+
+- Home
+- About
+- Services
+- Industries
+- Contact
+
+## Previously Completed Work
+
+- Company website development.
+- Cloudflare Workers deployment.
+- Custom domain connection.
+- Sitemap implementation.
+- Robots.txt implementation.
+- Homepage metadata.
+- Canonical URL configuration.
+- Open Graph configuration.
+- Google Search Console verification.
+- Sitemap submission containing five primary URLs.
+- Zoho Mail domain configuration.
+- SPF, DKIM and DMARC verification.
+
+These are previously reported milestones and must not be treated as newly verified results.
+
+## Pending Work and Improvements
+
+- Review current website architecture.
+- Audit individual page metadata.
+- Improve service-specific SEO content.
+- Review Google indexing status.
+- Improve local SEO.
+- Verify Google Business Profile visibility.
+- Review website performance.
+- Improve mobile responsiveness where necessary.
+- Review contact enquiry functionality.
+- Improve conversion opportunities.
+- Review accessibility.
+- Verify GitHub Actions deployment safety.
+
+## Important Constraints
+
+The website is already live.
+
+Preserve the production website, existing SEO verification, company branding, email DNS records and deployment configuration.
+
+Do not deploy changes without approval.
+
+Do not modify the separate VEYON ERP project.
+
+## Context Source
+
+This document summarizes previous ChatGPT discussions about Website Tech And SEO Guide, website deployment, Google Search Console and company domain configuration.
+
+The current repository and verified production configuration take precedence over historical assumptions.

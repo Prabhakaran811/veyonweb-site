@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
+import { projectsVisible } from "@/lib/projects";
 import Footer from "@/components/layout/Footer";
 import Providers from "@/components/Providers";
 import "./globals.css";
@@ -25,7 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={inter.variable}>
       <body className="min-h-screen flex flex-col">
         <Providers>
-          <Header />
+          <Header showProjects={projectsVisible} />
           <main className="flex-1">{children}</main>
           <Footer />
         </Providers>
