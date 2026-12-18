@@ -1,3 +1,4 @@
+import { servicePageHref } from "@/data/service-pages";
 import Link from "next/link";
 import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, projectsNavLink } from "@/data/navigation";
@@ -31,7 +32,7 @@ export default function Footer() {
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4">
             <Link href="/" className="text-2xl font-bold tracking-wide">
-              VEYON<span className="text-accent"> IIoT</span>
+              VEYON Automation <span className="text-accent">&amp; IIoT</span>
             </Link>
             <p className="mt-3 text-lg font-semibold text-accent">{company.tagline}</p>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{company.about}</p>
@@ -67,7 +68,7 @@ export default function Footer() {
             <h3 className={headCls}>{software.title}</h3>
             <ul className="mt-5 space-y-3">
               {software.items.map((i) => (
-                <li key={i.title}><Link href={i.href} className={linkCls}>{i.title}</Link></li>
+                <li key={i.title}><Link href={servicePageHref(i.href.split("#")[1])} className={linkCls}>{i.title}</Link></li>
               ))}
             </ul>
           </nav>
@@ -77,7 +78,7 @@ export default function Footer() {
             <h3 className={headCls}>{industrial.title}</h3>
             <ul className="mt-5 space-y-3">
               {industrial.items.map((i) => (
-                <li key={i.title}><Link href={i.href} className={linkCls}>{i.title}</Link></li>
+                <li key={i.title}><Link href={servicePageHref(i.href.split("#")[1])} className={linkCls}>{i.title}</Link></li>
               ))}
             </ul>
           </nav>

@@ -1,3 +1,4 @@
+import { servicePageHref } from "@/data/service-pages";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { serviceGroups } from "@/data/services";
@@ -34,7 +35,7 @@ export default function Services() {
               <Stagger className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" gap={0.08}>
                 {group.items.map(({ href, title, desc, icon: Icon }, i) => (
                   <Item key={href + title} className="h-full">
-                    <Link href={href} className={card}>
+                    <Link href={servicePageHref(href.split("#")[1])} className={card}>
                       <span aria-hidden className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-accent transition-transform duration-500 group-hover:scale-x-100" />
                       <span aria-hidden className="absolute right-5 top-3 select-none text-5xl font-black text-primary/[0.06] transition-colors duration-500 group-hover:text-white/10">
                         {String(i + 1).padStart(2, "0")}

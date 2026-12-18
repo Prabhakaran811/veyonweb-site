@@ -1,14 +1,10 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import PageHero from "@/components/ui/PageHero";
 import ContactInfo from "@/components/contact/ContactInfo";
 import ContactForm from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
 
-export const metadata: Metadata = {
-  title: "Contact VEYON | Industrial Automation Company in Coimbatore",
-  description:
-    "Contact VEYON Automation & IIoT in Coimbatore, Tamil Nadu for PLC, SCADA, IIoT, control panel and custom software projects. Request a quote.",
-};
+export const metadata = pageMetadata("/contact", "Contact VEYON Automation & IIoT | Coimbatore", "Discuss PLC, SCADA, IIoT, CNC monitoring or industrial software projects with VEYON Automation & IIoT in Coimbatore, Tamil Nadu.");
 
 export default function ContactPage() {
   return (

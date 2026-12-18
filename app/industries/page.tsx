@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import PageHero from "@/components/ui/PageHero";
 import IndustryBlock from "@/components/industries/IndustryBlock";
@@ -7,11 +7,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { industries } from "@/data/services";
 import { industryDetails } from "@/data/industry-details";
 
-export const metadata: Metadata = {
-  title: "Industries | Automation for Foundries, Automotive & Process Plants | VEYON",
-  description:
-    "PLC, SCADA, IIoT and software solutions for foundries, automotive, process industries and SME factories in Coimbatore and across Tamil Nadu.",
-};
+export const metadata = pageMetadata("/industries", "Industrial Automation for Manufacturing Industries | VEYON", "Automation and industrial IoT for foundries, automotive, process plants and SME factories across Coimbatore and Tamil Nadu.");
 
 export default function IndustriesPage() {
   const entries = industries.flatMap((item) => (industryDetails[item.title] ? [{ item, detail: industryDetails[item.title] }] : []));

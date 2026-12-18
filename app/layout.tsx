@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { siteUrl } from "@/lib/seo";
 import { Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
 import { projectsVisible } from "@/lib/projects";
@@ -9,10 +10,8 @@ import "./globals.css";
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
 export const metadata: Metadata = {
-  title: "VEYON Automation & IIoT | Industrial Automation Company in Coimbatore",
-  description:
-    "IIoT, SCADA, PLC programming and control panel engineering for foundries, automotive and process industries across Tamil Nadu.",
-     icons: {
+  metadataBase: new URL(siteUrl),
+  icons: {
     icon: "/icon.png",
     shortcut: "/icon.png",
     apple: "/icon.png",

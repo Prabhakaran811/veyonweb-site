@@ -28,6 +28,8 @@ Verify the current repository URL, installed versions and deployment configurati
 - Services
 - Industries
 - Contact
+- Projects and four case studies
+- Dedicated Industrial IoT, PLC automation, CNC machine monitoring and MES service pages (local SEO update)
 
 ## Previously Completed Work
 
@@ -76,3 +78,12 @@ Do not modify the separate VEYON ERP project.
 This document summarizes previous ChatGPT discussions about Website Tech And SEO Guide, website deployment, Google Search Console and company domain configuration.
 
 The current repository and verified production configuration take precedence over historical assumptions.
+## SEO update (18 December 2026)
+
+The live homepage served HTTP 200 on both apex and www without a canonical tag. The live sitemap contained ten pages, and the linked IIoT details route returned 404. These observations preceded the local SEO changes.
+
+The local update adds per-page canonical URLs, Open Graph and Twitter metadata, Organization and WebSite structured data, four indexable service detail pages with breadcrumbs and explicit navigation links, and sitemap entries. The homepage identifies VEYON Automation & IIoT and its Coimbatore service area. Verify the revised pages after an approved deployment. Search Console ownership, actual Google indexing, query position and Business Profile status require account access.
+
+Priority queries: VEYON Automation, VEYON Automation & IIoT, industrial automation company in Coimbatore, IoT company in Coimbatore, IIoT solutions in Coimbatore, PLC programming, CNC machine monitoring and MES software.
+
+After deployment, verify the sitemap in Search Console and request indexing for the homepage and new service pages. Track impressions, clicks and average position in India by query and landing page. Verify the Google Business Profile using accurate business details and check whether www should redirect to the apex. Ranking is determined by Google.

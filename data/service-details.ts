@@ -51,6 +51,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     problem: "Production is tracked on paper, so true output and downtime stay unclear.",
     solution: "We build MES software that tracks production in real time and turns it into clear, usable numbers.",
     bullets: ["Production tracking", "Downtime analysis", "OEE intelligence", "Shift and production reports"],
+    page: "/services/mes-solutions",
   },
   "PLC & Industrial Automation": {
     id: "plc-automation",
@@ -70,5 +71,6 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     problem: "Machine utilisation and energy use are invisible until the bill or the breakdown arrives.",
     solution: "We monitor your machines and power so you can see where time and energy are being lost.",
     bullets: ["Asset utilisation", "Machine status monitoring", "Power quality", "Energy management"],
+    page: "/services/cnc-machine-monitoring",
   },
 };

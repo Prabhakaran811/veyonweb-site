@@ -1,10 +1,12 @@
 
 import type { MetadataRoute } from "next";
+import { servicePages } from "@/data/service-pages";
+import { siteUrl } from "@/lib/seo";
 import { projects } from "@/data/projects";
 import { projectsPublished, projectsUrl } from "@/lib/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://theveyon.com";
+  const baseUrl = siteUrl;
 
   return [
     {
@@ -32,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...servicePages.map(({ slug }) => ({ url: baseUrl + "/services/" + slug })),
     ...(projectsPublished ? [
       { url: projectsUrl },
       ...projects.map(({ slug }) => ({ url: projectsUrl + "/" + slug })),
