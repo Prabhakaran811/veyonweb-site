@@ -23,6 +23,7 @@ export const organization = {
   alternateName: "VEYON Automation",
   url: siteUrl + "/",
   logo: siteUrl + "/images/veyon-logo.png",
+  sameAs: [company.linkedin],
   description: company.about,
   telephone: company.phone.replace(/\s/g, ""),
   address: { "@type": "PostalAddress", addressLocality: "Coimbatore", addressRegion: "Tamil Nadu", addressCountry: "IN" },

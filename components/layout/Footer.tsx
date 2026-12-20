@@ -1,6 +1,6 @@
 import { servicePageHref } from "@/data/service-pages";
 import Link from "next/link";
-import { ArrowUp, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, projectsNavLink } from "@/data/navigation";
 import { projectsVisible } from "@/lib/projects";
 import { serviceGroups, industries } from "@/data/services";
@@ -60,6 +60,10 @@ export default function Footer() {
                   <a href={`tel:${company.phone.replace(/\s/g, "")}`} className="hover:text-accent">{company.phone}</a>
                 </li>
               )}
+              <li className="flex items-center gap-2">
+                <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-accent" />
+                <a href={company.linkedin} className="hover:text-accent">Follow VEYON on LinkedIn</a>
+              </li>
             </ul>
           </div>
 

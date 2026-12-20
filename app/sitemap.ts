@@ -34,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    { url: baseUrl + "/control-panels" },
     ...servicePages.map(({ slug }) => ({ url: baseUrl + "/services/" + slug })),
     ...(projectsPublished ? [
       { url: projectsUrl },

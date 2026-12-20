@@ -7,4 +7,5 @@ export const company = {
   location: "Coimbatore, Tamil Nadu, India",
   email: "",
   phone: "+91 63829 34206",
+  linkedin: "https://www.linkedin.com/company/veyon-automation",
 };
