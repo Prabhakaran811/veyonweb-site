@@ -14,7 +14,6 @@ export default function CaseStudy({ project }: { project: Project }) {
   );
   const galleries = project.galleries?.filter(({ images }) => images.length > 0 || !projectsPublished) ?? [];
   const relatedProjects = projects.filter(({ slug }) => slug !== project.slug);
-  const index = projects.findIndex(({ slug }) => slug === project.slug);
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -28,7 +27,7 @@ export default function CaseStudy({ project }: { project: Project }) {
   return (
     <article>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb).replace(/</g, "\\u003c") }} />
-      <ProjectHero title={project.title} subtitle={project.summary} project={project} index={index} />
+      <ProjectHero title={project.title} subtitle={project.summary} project={project} />
       <section id="project-overview" className="vp-copy">
         <div className="vp-wrap vp-copyGrid">
           <div>

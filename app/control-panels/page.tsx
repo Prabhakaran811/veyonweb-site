@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CircuitBoard, Cpu, Factory, Gauge, MonitorCog, PlugZap, Workflow } from "lucide-react";
 import CTA from "@/components/home/CTA";
+import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
 import JsonLd from "@/components/seo/JsonLd";
 import { breadcrumbs, organizationId, pageMetadata, siteUrl } from "@/lib/seo";
 
@@ -53,6 +54,7 @@ export default function ControlPanelsPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: "Electrical Control Panel Engineering", description, url: siteUrl + path, provider: { "@id": organizationId }, areaServed: { "@type": "AdministrativeArea", name: "Tamil Nadu" } }} />
 
       <section className="relative overflow-hidden bg-primary text-white">
+        <IndustrialBackdrop scene="connected" preload={false} />
         <div aria-hidden="true" className="absolute inset-0 opacity-[0.08] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]" />
         <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-28 sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
           <nav aria-label="Breadcrumb" className="flex items-center gap-3 text-sm text-white/80">
@@ -64,20 +66,20 @@ export default function ControlPanelsPage() {
           <div className="mt-8 grid items-center gap-9 lg:grid-cols-[0.9fr_1.1fr] lg:gap-12">
             <div>
               <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm"><span aria-hidden="true" className="h-0.5 w-8 bg-accent" />Electrical engineering</p>
-              <h1 className="mt-4 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">
+              <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[4rem]">
                 Industrial <span className="text-accent">Control Panels</span>
               </h1>
               <p className="mt-5 max-w-xl text-base leading-relaxed text-white/85 sm:text-lg">Electrical control panel design and development in Coimbatore, with PLC programming, HMI integration and field wiring engineered around your machine and process requirements.</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/contact" className="group inline-flex items-center gap-2 rounded-md bg-accent px-6 py-3 font-semibold text-primary transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4">
+                <Link href="/contact" className="vey-button vey-button-accent group">
                   Request a quote <ArrowRight aria-hidden="true" size={18} className="transition-transform group-hover:translate-x-1" />
                 </Link>
-                <a href="#panel-solutions" className="rounded-md border border-white/40 px-6 py-3 font-semibold text-white hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-4">Explore panel solutions</a>
+                <a href="#panel-solutions" className="vey-button vey-button-outline">Explore panel solutions</a>
               </div>
             </div>
 
             <figure className="min-w-0">
-              <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-white/20 bg-secondary">
+              <div className="relative aspect-[3/2] overflow-hidden rounded-xl border border-white/20 bg-secondary">
                 <Image src={panelImage} alt="Illustrative industrial electrical cabinet with PLC modules, terminal blocks and an operator HMI" fill sizes="(min-width: 1280px) 650px, (min-width: 1024px) 52vw, 100vw" preload className="object-cover" />
               </div>
               <figcaption className="mt-2 text-right text-xs text-white/70">Illustrative control panel concept</figcaption>
@@ -89,7 +91,7 @@ export default function ControlPanelsPage() {
       <section id="panel-solutions" className="scroll-mt-24 bg-white" aria-labelledby="panel-solutions-heading">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8">
           <div className="grid gap-4 border-b border-primary/15 pb-7 lg:grid-cols-[1fr_0.8fr] lg:items-end">
-            <h2 id="panel-solutions-heading" className="text-3xl font-bold tracking-tight text-primary sm:text-4xl lg:text-5xl">Control panel solutions</h2>
+            <h2 id="panel-solutions-heading" className="text-3xl font-semibold tracking-tight text-primary sm:text-4xl lg:text-5xl">Control panel solutions</h2>
             <p className="max-w-xl text-base leading-relaxed text-slate-700">The panel configuration, components and interfaces depend on your machine, process and electrical specifications.</p>
           </div>
           <div className="grid gap-5 pt-7 md:grid-cols-2">

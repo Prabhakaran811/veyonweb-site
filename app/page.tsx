@@ -8,7 +8,7 @@ import Stats from "@/components/home/Stats";
 import Services from "@/components/home/Services";
 import Industries from "@/components/home/Industries";
 import CTA from "@/components/home/CTA";
-import SectionDivider from "@/components/ui/SectionDivider";
+
 
 export const metadata = pageMetadata("/", "VEYON Automation & IIoT | Industrial Automation Company in Coimbatore", "VEYON Automation & IIoT provides industrial automation, Industrial IoT (IIoT), PLC programming, SCADA, CNC machine monitoring and MES solutions in Coimbatore, Tamil Nadu.");
 
@@ -17,11 +17,10 @@ export default function Home() {
     <>
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [organization, website] }} />
       <Hero showProjects={projectsVisible} />
-      <WhyVeyon />
       <Services />
+      <WhyVeyon />
       <Stats />
       <Industries />
-      <SectionDivider />
       {projectsVisible && <FeaturedProjects />}
       <CTA />
     </>

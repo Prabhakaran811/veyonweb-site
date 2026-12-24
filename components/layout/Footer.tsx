@@ -1,13 +1,14 @@
 import { servicePageHref } from "@/data/service-pages";
 import Link from "next/link";
+import Image from "next/image";
+import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
 import { ArrowUp, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { navLinks, projectsNavLink } from "@/data/navigation";
 import { projectsVisible } from "@/lib/projects";
 import { serviceGroups, industries } from "@/data/services";
-import { stats } from "@/data/stats";
 import { company } from "@/data/company";
 
-const linkCls = "inline-block text-sm text-white/70 transition-all duration-300 hover:translate-x-1 hover:text-accent";
+const linkCls = "inline-block text-sm text-white/85 transition-all duration-300 hover:translate-x-1 hover:text-accent";
 const headCls = "text-sm font-semibold uppercase tracking-widest text-white";
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-");
 
@@ -20,33 +21,17 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative overflow-hidden bg-primary text-white">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-accent/10 blur-3xl" />
+    <footer className="vey-footer relative isolate overflow-hidden border-t border-accent/30 bg-[#102d24] text-white">
+      <IndustrialBackdrop scene="connected" preload={false} />
 
-      <div className="relative mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
+
+      <div className="relative mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-4">
-            <Link href="/" className="text-2xl font-bold tracking-wide">
-              VEYON Automation <span className="text-accent">&amp; IIoT</span>
-            </Link>
+            <Link href="/" className="inline-flex items-center"><Image src="/images/veyon_logo_white_text.png" alt={company.name} width={300} height={135} className="h-16 w-auto object-contain" /></Link>
             <p className="mt-3 text-lg font-semibold text-accent">{company.tagline}</p>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70">{company.about}</p>
-
-            {stats.length > 0 && (
-              <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                {stats.map((s) => (
-                  <li key={s.label}>
-                    <p className="text-2xl font-bold text-white">{s.value}{s.suffix}</p>
-                    <p className="text-xs uppercase tracking-wide text-white/60">{s.label}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/85">{company.about}</p>
 
             <ul className="mt-6 space-y-2 text-sm text-white/80">
               <li className="flex items-start gap-2"><MapPin size={16} className="mt-0.5 shrink-0 text-accent" /> {company.location}</li>
@@ -99,7 +84,7 @@ export default function Footer() {
         </div>
 
         {/* Industries strip */}
-        <div className="mt-12 flex flex-col gap-4 border-t border-white/10 pt-8 md:flex-row md:items-center">
+        <div className="mt-12 flex flex-col gap-4 border-t border-white/20 pt-8 md:flex-row md:items-center">
           <h3 className={`${headCls} md:w-40`}>Industries</h3>
           <ul className="flex flex-wrap gap-2">
             {industries.map((i) => (
@@ -116,7 +101,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/60 sm:flex-row sm:items-center">
+        <div className="mt-8 flex flex-col items-start justify-between gap-4 border-t border-white/20 py-6 text-xs text-white/75 sm:flex-row sm:items-center">
           <p>© 2026 {company.name}. All rights reserved.</p>
           <p className="hidden md:block">IIoT | SCADA | PLC | Control Panel Engineering</p>
           <a href="#" className="group inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 transition hover:border-accent hover:text-accent">

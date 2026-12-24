@@ -15,6 +15,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
+        background="factory"
         crumb="Industries"
         title="Automation shaped around"
         accent="your industry."
@@ -22,10 +23,10 @@ export default function IndustriesPage() {
       />
 
       {/* sticky jump bar */}
-      <div className="sticky top-16 z-40 border-b border-primary/10 bg-background/90 backdrop-blur">
+      <div className="sticky top-20 z-40 border-b border-primary/10 bg-background/90 backdrop-blur">
         <nav aria-label="Industries" className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-3 sm:px-6 lg:px-8">
           {entries.map(({ item, detail }) => (
-            <a key={detail.id} href={`#${detail.id}`} className="flex shrink-0 items-center gap-2 rounded-full border border-primary/15 bg-white px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-accent hover:bg-accent">
+            <a key={detail.id} href={`#${detail.id}`} className="flex shrink-0 items-center gap-2 rounded-lg border border-primary/15 bg-white px-4 py-2 text-sm font-semibold text-primary transition-all duration-300 hover:border-accent hover:bg-accent">
               <item.icon size={16} /> {item.title}
             </a>
           ))}

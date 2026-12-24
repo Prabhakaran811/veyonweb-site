@@ -5,8 +5,8 @@ import type { Project } from "@/types";
 
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <article className="group flex h-full min-w-0 flex-col border-b border-primary/35 pb-4">
-      <div className="aspect-[2/1] overflow-hidden bg-primary">
+    <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-primary/15 bg-white p-4">
+      <div className="aspect-[2/1] overflow-hidden rounded-lg bg-primary">
         <div className="vp-mediaInner">
           {project.cover ? (
             <Image {...project.cover} alt={project.cover.alt} sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 90vw" className="vp-cover" />

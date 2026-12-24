@@ -1,55 +1,41 @@
-"use client";
 import Link from "next/link";
-import { useRef } from "react";
-import { useScroll, useTransform } from "framer-motion";
-import * as m from "framer-motion/m";
-import { ArrowRight } from "lucide-react";
-import { container, ease, fadeUp } from "@/lib/motion";
-import Hero3D from "./Hero3D";
+import { ArrowDownRight, ArrowUpRight, CircuitBoard, Cpu, Wifi } from "lucide-react";
+import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
 
-const lines = ["Industrial", "Automation &", "IIoT Solutions"];
+const quickLinks = [
+  { title: "PLC & SCADA", href: "/services/plc-automation", icon: Cpu },
+  { title: "Industrial IoT", href: "/services/iiot-solutions", icon: Wifi },
+  { title: "Control Panels", href: "/control-panels", icon: CircuitBoard },
+];
 
 export default function Hero({ showProjects }: { showProjects: boolean }) {
-  const ref = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]); // subtle parallax
-
   return (
-    <section ref={ref} className="relative overflow-hidden bg-primary text-white">
-      <m.div
-        aria-hidden style={{ y: bgY }}
-        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pb-16 pt-32 sm:px-6 sm:pb-24 sm:pt-36 lg:grid-cols-2 lg:px-8 lg:pb-32">
-        <m.div variants={container(0.12, 0.1)} initial="hidden" animate="show">
-          <m.p variants={fadeUp} className="mb-3 text-xs font-semibold uppercase tracking-widest text-accent sm:text-sm">
-            VEYON Automation &amp; IIoT
-          </m.p>
-          <h1 className="text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-            {lines.map((w) => (
-              <span key={w} className="block overflow-hidden pb-1">
-                <m.span className="block" variants={{ hidden: { y: "110%" }, show: { y: 0, transition: { duration: 0.8, ease } } }}>
-                  {w}{" "}
-                </m.span>
-              </span>
-            ))}
+    <section className="relative isolate overflow-hidden bg-primary text-white">
+      <IndustrialBackdrop scene="factory" />
+      <div className="relative mx-auto max-w-7xl px-4 pb-9 pt-28 sm:px-6 sm:pt-36 lg:px-8 lg:pt-40">
+        <div className="flex min-h-[475px] max-w-3xl flex-col justify-center pb-8 lg:min-h-[490px]">
+          <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-sm">
+            <span aria-hidden className="h-0.5 w-8 bg-accent" /> VEYON Automation &amp; IIoT
+          </p>
+          <h1 className="text-[clamp(2.75rem,6.2vw,6.5rem)] font-semibold leading-[0.98] tracking-[-0.06em]">
+            Industrial<br /> Automation &amp;<br /> <span className="text-accent">IIoT Solutions.</span>
           </h1>
-          <m.p variants={fadeUp} className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">
+          <p className="mt-6 max-w-lg text-base leading-relaxed text-white/90 sm:text-lg">
             An industrial automation and Industrial IoT company in Coimbatore, Tamil Nadu. We engineer PLC, HMI, SCADA, control panels and connected manufacturing software.
-          </m.p>
-          <m.div variants={fadeUp} className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/contact" className="group inline-flex items-center justify-center gap-2 rounded-md bg-accent px-6 py-3 font-semibold text-primary transition hover:-translate-y-0.5 hover:shadow-lg">
-              Request a Quote <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href="/contact" className="vey-button vey-button-accent">Request a Quote <ArrowUpRight aria-hidden size={19} /></Link>
+            {showProjects && <Link href="/projects" className="vey-button vey-button-outline">View Projects <ArrowDownRight aria-hidden size={18} /></Link>}
+          </div>
+        </div>
+        <nav className="grid overflow-hidden rounded-xl border border-white/20 bg-primary/80 backdrop-blur-sm sm:grid-cols-3" aria-label="Explore industrial solutions">
+          {quickLinks.map(({ title, href, icon: Icon }) => (
+            <Link key={title} href={href} className="group flex items-center justify-between gap-3 border-b border-white/15 px-5 py-4 font-semibold last:border-b-0 hover:bg-white/10 sm:border-b-0 sm:border-r sm:last:border-r-0 sm:p-5">
+              <span className="flex items-center gap-3"><Icon aria-hidden size={21} className="shrink-0 text-accent" />{title}</span>
+              <ArrowUpRight aria-hidden size={18} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
-            {showProjects && (
-              <Link href="/projects" className="inline-flex items-center justify-center rounded-md border border-white/40 px-6 py-3 font-semibold transition hover:bg-white/10">
-                View Projects
-              </Link>
-            )}
-          </m.div>
-        </m.div>
-
-        <Hero3D />
+          ))}
+        </nav>
       </div>
     </section>
   );

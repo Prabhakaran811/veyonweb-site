@@ -1,117 +1,45 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Check, Cpu, Gauge, Wifi, X } from "lucide-react";
-import { Item, Reveal, Stagger } from "@/components/ui/Reveal";
+import { ArrowUpRight, Check, Cpu, Gauge, Wifi } from "lucide-react";
 
-// Our #1 focus: shown first and styled differently from the rest.
-const core = [
-  { step: "01", tag: "Control", title: "PLC", desc: "Reliable PLC programming and HMI that keep every machine running as designed.", href: "/services/plc-automation", icon: Cpu },
-  { step: "02", tag: "Supervise", title: "SCADA", desc: "Real-time plant views, alarms and reports in one place.", href: "/services/scada-systems", icon: Gauge },
-  { step: "03", tag: "Connect", title: "IIoT", desc: "Machine data turned into live dashboards and analytics, wherever you are.", href: "/services/iiot-solutions", icon: Wifi },
+const focus = [
+  { title: "PLC", text: "Machine control and operator interfaces", href: "/services/plc-automation", icon: Cpu },
+  { title: "SCADA", text: "Plant supervision, alarms and reporting", href: "/services/plc-automation", icon: Gauge },
+  { title: "IIoT", text: "Connected equipment and live machine data", href: "/services/iiot-solutions", icon: Wifi },
 ];
 
-const cases = [
-  { problem: "Machines stop and nobody knows why.", solution: "Live machine monitoring and downtime analysis show every stoppage as it happens." },
-  { problem: "Production data lives on paper and spreadsheets.", solution: "MES and custom software turn shop-floor records into reliable, searchable data." },
-  { problem: "Machines, PLCs and business software don't talk to each other.", solution: "Industrial communication and integration connect them into one working system." },
-  { problem: "Off-the-shelf tools never fit your process.", solution: "We build software and automation around how your plant really works." },
+const outcomes = [
+  "Understand machine stoppages with live monitoring and downtime analysis.",
+  "Turn shop-floor production records into searchable data and MES reports.",
+  "Connect machines, PLCs and business software through industrial integration.",
+  "Engineer software and automation around the way your plant operates.",
 ];
 
 export default function WhyVeyon() {
   return (
-    <section className="relative overflow-hidden bg-white text-primary">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.05] [background-image:linear-gradient(#123c2d_1px,transparent_1px),linear-gradient(90deg,#123c2d_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-      <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-        {/* Header */}
-        <Reveal className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="max-w-2xl">
-            <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-widest text-secondary sm:text-sm">
-              <span className="h-0.5 w-8 bg-accent" /> Why VEYON
-            </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl">
-              We sell solutions, not products.
-            </h2>
-            <p className="mt-4 text-base text-slate-600 sm:text-lg">
-              We start with the problem on your shop floor or in your business, then engineer the automation and software
-              that solves it, instead of pushing a catalogue item and hoping it fits.
-            </p>
+    <section className="bg-white text-primary" aria-labelledby="why-veyon">
+      <div className="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1fr_0.9fr] lg:gap-20 lg:px-8">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-secondary">Why VEYON</p>
+          <h2 id="why-veyon" className="mt-3 max-w-lg text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">Engineering around your actual process.</h2>
+          <p className="mt-5 max-w-xl leading-relaxed text-slate-700">We start with the problem on your shop floor, then design and integrate the controls and software that address your requirements.</p>
+          <ul className="mt-7 space-y-4 border-t border-primary/15 pt-6">
+            {outcomes.map((text) => <li key={text} className="flex items-start gap-3 leading-relaxed text-slate-700"><Check aria-hidden size={18} className="mt-1 shrink-0 text-secondary" />{text}</li>)}
+          </ul>
+          <Link href="/contact" className="mt-7 inline-flex items-center gap-2 border-b-2 border-accent pb-1 font-bold">Talk to our engineers <ArrowUpRight aria-hidden size={18} /></Link>
+        </div>
+        <div className="self-center overflow-hidden rounded-xl bg-primary text-white">
+          <div className="border-b border-white/20 px-6 py-6 sm:px-8">
+            <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">Control. Supervise. Connect.</h3>
+            <p className="mt-2 text-sm leading-relaxed text-white/80">One engineering team across PLC, SCADA and IIoT.</p>
           </div>
-          <Link
-            href="/contact"
-            className="group inline-flex w-fit items-center gap-2 rounded-md bg-primary px-6 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
-          >
-            Tell us your problem
-            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-          </Link>
-        </Reveal>
-
-        {/* Core focus panel */}
-        <Reveal className="mt-12">
-          <div className="relative overflow-hidden rounded-3xl bg-primary p-6 text-white shadow-2xl shadow-primary/20 sm:p-10">
-            <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-72 w-72 rounded-full bg-accent/20 blur-3xl" />
-            <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-secondary blur-3xl" />
-
-            <div className="relative flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-accent">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent" /> Our core focus
-                </span>
-                <h3 className="mt-4 text-3xl font-bold sm:text-5xl">
-                  PLC<span className="text-accent">.</span> SCADA<span className="text-accent">.</span> IIoT<span className="text-accent">.</span>
-                </h3>
-              </div>
-              <p className="max-w-sm text-sm text-white/75 sm:text-base">
-                Control the machine, supervise the plant, connect the data. One engineering team across all three.
-              </p>
-            </div>
-
-            <Stagger className="relative mt-8 grid gap-4 md:grid-cols-3" gap={0.12}>
-              {core.map(({ step, tag, title, desc, href, icon: Icon }) => (
-                <Item key={title} className="h-full">
-                  <Link
-                    href={href}
-                    className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm transition-all duration-500 hover:-translate-y-1.5 hover:border-accent hover:bg-white/10"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-accent text-primary transition-transform duration-500 group-hover:scale-105">
-                        <Icon size={24} strokeWidth={1.8} />
-                      </span>
-                      <span className="text-xs font-semibold uppercase tracking-widest text-white/50">
-                        {step} · {tag}
-                      </span>
-                    </div>
-                    <h4 className="mt-6 text-2xl font-bold">{title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-white/75">{desc}</p>
-                    <span className="mt-auto flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
-                      Explore {title}
-                      <ArrowUpRight size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </Link>
-                </Item>
-              ))}
-            </Stagger>
-          </div>
-        </Reveal>
-
-        {/* Problem -> solution */}
-        <Stagger className="mt-8 grid gap-4 md:grid-cols-2" gap={0.1}>
-          {cases.map((c) => (
-            <Item key={c.problem} className="h-full">
-              <div className="h-full rounded-xl border border-primary/10 bg-background p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-accent hover:shadow-md sm:p-6">
-                <p className="flex items-start gap-3 text-slate-500">
-                  <X size={18} className="mt-1 shrink-0 text-red-500" />
-                  <span>{c.problem}</span>
-                </p>
-                <p className="mt-3 flex items-start gap-3 font-medium">
-                  <Check size={18} className="mt-1 shrink-0 text-secondary" />
-                  <span>{c.solution}</span>
-                </p>
-              </div>
-            </Item>
+          {focus.map(({ title, text, href, icon: Icon }) => (
+            <Link key={title} href={href} className="group flex items-center gap-4 border-b border-white/15 px-6 py-5 last:border-0 hover:bg-white/10 sm:px-8">
+              <Icon aria-hidden size={27} className="shrink-0 text-accent" />
+              <div className="min-w-0 flex-1"><h4 className="text-lg font-bold">{title}</h4><p className="mt-1 text-sm text-white/80">{text}</p></div>
+              <ArrowUpRight aria-hidden size={20} className="shrink-0 text-accent transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           ))}
-        </Stagger>
+        </div>
       </div>
     </section>
   );

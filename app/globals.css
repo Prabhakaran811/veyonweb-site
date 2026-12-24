@@ -30,3 +30,59 @@ body { @apply bg-background text-slate-800 antialiased; }
 .cube i:nth-child(5) { transform: rotateX(90deg) translateZ(24px); }
 .cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(24px); }
 @keyframes cube-spin { to { transform: rotateX(360deg) rotateY(360deg); } }
+/* Decorative industrial hero photographs. Darken the copy area, with more
+   image detail on the right and a uniform reading surface on small screens. */
+.industrial-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.industrial-backdrop-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 34, 25, .94) 0%, rgba(13, 45, 33, .82) 39%, rgba(14, 43, 33, .47) 72%, rgba(12, 33, 26, .22) 100%);
+}
+@media (max-width: 767px) {
+  .industrial-backdrop-overlay {
+    background: linear-gradient(100deg, rgba(10, 34, 25, .89), rgba(13, 45, 33, .68));
+  }
+}
+
+/* Shared enquiry buttons and keyboard focus affordances. */
+.vey-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  min-height: 3rem;
+  padding: .75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: .5rem;
+  font-weight: 700;
+  transition: background-color .2s, color .2s, border-color .2s;
+}
+.vey-button-accent { background: var(--color-accent); color: var(--color-primary); }
+.vey-button-accent:hover { background: #fff; color: var(--color-primary); }
+.vey-button-outline { border-color: #ffffff85; color: white; }
+.vey-button-outline:hover { border-color: var(--color-accent); color: var(--color-accent); }
+.vey-button:focus-visible, header a:focus-visible, header button:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* Footer links sit over a consistent dark reading surface. The technical
+   photograph is strongest behind the right edge, then fades into the base. */
+.vey-footer .industrial-backdrop-overlay {
+  background: linear-gradient(0deg, #102d24 0%, rgba(10, 34, 25, .45) 72%, rgba(10, 34, 25, .15) 100%),
+    linear-gradient(90deg, rgba(10, 34, 25, .97) 0%, rgba(10, 34, 25, .94) 32%, rgba(10, 34, 25, .83) 73%, rgba(10, 34, 25, .72) 100%);
+}
+.vey-footer a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .vey-footer .industrial-backdrop-overlay {
+    background: linear-gradient(0deg, #102d24 0%, rgba(10, 34, 25, .86) 100%);
+  }
+}

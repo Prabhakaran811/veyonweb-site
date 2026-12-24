@@ -61,7 +61,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="min-w-0 rounded-3xl border border-primary/10 bg-white p-6 shadow-xl shadow-primary/5 sm:p-10">
+    <div className="min-w-0 rounded-xl border border-primary/10 bg-white p-6 shadow-sm shadow-primary/5 sm:p-10">
       <AnimatePresence mode="wait">
         {status === "success" ? (
           <m.div key="ok" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, ease }} className="py-10 text-center" role="status">

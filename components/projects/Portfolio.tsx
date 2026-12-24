@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types";
+import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
 import "./portfolio.css";
 
 export function ProjectLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
@@ -23,16 +24,16 @@ export function ProjectArtwork({ index }: { index: number }) {
   );
 }
 
-export function ProjectHero({ title, subtitle, project, index = 0 }: {
+export function ProjectHero({ title, subtitle, project }: {
   title: string;
   subtitle: string;
   project?: Project;
-  index?: number;
 }) {
   const lines = project ? [title] : title.split(/(?<=\.)\s+/);
 
   return (
     <section className={`vp-hero ${project ? "vp-caseHero" : ""}`}>
+      <IndustrialBackdrop scene="factory" preload={!project?.cover} />
       <div className="vp-wrap">
         <nav aria-label="Breadcrumb" className="vp-crumbs">
           <Link href="/">Home</Link><span aria-hidden="true">/</span>
@@ -49,15 +50,16 @@ export function ProjectHero({ title, subtitle, project, index = 0 }: {
             </h1>
             <p className="vp-heroSummary vp-enter">{subtitle}</p>
           </div>
-          <div className="vp-heroArt">
-            {project?.cover ? (
+          {project?.cover && (
+            <div className="vp-heroArt">
               <Image {...project.cover} alt={project.cover.alt} preload sizes="(min-width: 1024px) 45vw, 90vw" className="vp-cover" />
-            ) : <ProjectArtwork index={index} />}
-          </div>
+            </div>
+          )}
         </div>
         <a className="vp-scrollLink" href={project ? "#project-overview" : "#case-studies"}>
           <span><ArrowDown aria-hidden size={18} /></span>{project ? "Read the case study" : "Explore the case studies"}
         </a>
+        <p className="mt-3 text-xs text-white/70">Illustrative industrial background</p>
       </div>
     </section>
   );

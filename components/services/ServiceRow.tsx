@@ -113,7 +113,7 @@ export default function ServiceExplorer() {
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease }}
               role="tabpanel"
-              className="relative overflow-hidden rounded-3xl bg-primary p-6 text-white shadow-2xl shadow-primary/20 sm:p-10"
+              className="relative overflow-hidden rounded-xl bg-primary p-6 text-white shadow-sm sm:p-10"
             >
               <div aria-hidden className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
               <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent/20 blur-3xl" />
@@ -128,11 +128,11 @@ export default function ServiceExplorer() {
                     {group.title} · {String(index + 1).padStart(2, "0")}/{String(group.entries.length).padStart(2, "0")}
                   </p>
                 </div>
-                <h3 className="mt-5 break-words text-2xl font-bold sm:text-4xl">{item.title}</h3>
+                <h3 className="mt-5 break-words text-2xl font-semibold tracking-tight sm:text-4xl">{item.title}</h3>
 
                 {/* problem -> VEYON -> solution flow */}
                 <div className="mt-8 grid items-stretch gap-3 sm:grid-cols-[1fr_auto_1fr]">
-                  <div className="rounded-2xl border border-red-300/25 bg-red-400/10 p-5">
+                  <div className="rounded-xl border border-red-300/25 bg-red-400/10 p-5">
                     <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-red-200"><X size={14} /> The problem</p>
                     <p className="mt-2 text-sm leading-relaxed text-white/85">{detail.problem}</p>
                   </div>
@@ -141,7 +141,7 @@ export default function ServiceExplorer() {
                       VEYON <ArrowRight size={14} className="hidden sm:block" /><ArrowDown size={14} className="sm:hidden" />
                     </span>
                   </div>
-                  <div className="rounded-2xl border border-accent/40 bg-accent/10 p-5">
+                  <div className="rounded-xl border border-accent/40 bg-accent/10 p-5">
                     <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-accent"><Check size={14} /> Our solution</p>
                     <p className="mt-2 text-sm leading-relaxed text-white/90">{detail.solution}</p>
                   </div>

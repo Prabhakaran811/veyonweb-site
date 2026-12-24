@@ -89,3 +89,9 @@ Priority queries: VEYON Automation, VEYON Automation & IIoT, industrial automati
 After deployment, verify the sitemap in Search Console and request indexing for the homepage and new service pages. Track impressions, clicks and average position in India by query and landing page. Verify the Google Business Profile using accurate business details and check whether www should redirect to the apex. Ranking is determined by Google.
 ## Control panels update (20 December 2026)
 A new standalone Control Panels service page is available at /control-panels, linked from the main navigation, service directory and sitemap. The panel image is an AI-generated illustrative concept pending replacement with approved VEYON photography. The new page uses existing SEO metadata and enquiry components.
+
+## Background imagery update (23 December 2026)
+All public page heroes use shared industrial background imagery with contrast overlays, responsive image sizes and optimized WebP assets. Three generated illustrative scenes cover manufacturing, industrial controls and engineering workspaces. Case-study backgrounds are labelled as illustrative and are separate from approved project imagery. The control panel page retains its labelled cabinet concept.
+
+## Interface refinement (23 December 2026)
+Refined the site design with a stable branded navigation, a photo-led homepage, service cards and direct navigation, consistent page heroes, enquiry sections, static company figures, and updated footer. The existing SEO routes, metadata, contact endpoint, and project contents are retained.

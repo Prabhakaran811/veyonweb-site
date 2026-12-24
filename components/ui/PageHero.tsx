@@ -1,24 +1,33 @@
 import Link from "next/link";
-import { Reveal } from "@/components/ui/Reveal";
+import IndustrialBackdrop, { type IndustrialBackground } from "@/components/ui/IndustrialBackdrop";
 
-// Reusable inner-page header (breadcrumb, title with accent word, subtitle).
-export default function PageHero({ crumb, title, accent, text, parent }: { crumb: string; title: string; accent?: string; text: string; parent?: { href: string; label: string } }) {
+type PageHeroProps = {
+  crumb: string;
+  title: string;
+  accent?: string;
+  text: string;
+  background?: IndustrialBackground;
+  parent?: { href: string; label: string };
+};
+
+export default function PageHero({ crumb, title, accent, text, parent, background = "connected" }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-primary text-white">
-      <div
-        aria-hidden
-        className="absolute inset-0 opacity-[0.07] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:48px_48px]"
-      />
-      <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-accent/20 blur-3xl" />
-      <Reveal className="relative mx-auto max-w-7xl px-4 pb-16 pt-32 sm:px-6 sm:pb-24 sm:pt-40 lg:px-8">
-        <nav aria-label="Breadcrumb" className="text-sm text-white/60">
-          <Link href="/" className="hover:text-accent">Home</Link> <span className="mx-2">/</span> {parent && <><Link href={parent.href} className="hover:text-accent">{parent.label}</Link> <span className="mx-2">/</span></>} <span aria-current="page" className="text-white">{crumb}</span>
+    <section className="relative isolate overflow-hidden bg-primary text-white">
+      <IndustrialBackdrop scene={background} />
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
+        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">
+          <Link href="/" className="hover:text-accent">Home</Link>
+          <span aria-hidden>/</span>
+          {parent && <><Link href={parent.href} className="hover:text-accent">{parent.label}</Link><span aria-hidden>/</span></>}
+          <span aria-current="page" className="text-white">{crumb}</span>
         </nav>
-        <h1 className="mt-4 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
-          {title} {accent && <span className="text-accent">{accent}</span>}
-        </h1>
-        <p className="mt-5 max-w-2xl text-base text-white/80 sm:text-lg">{text}</p>
-      </Reveal>
+        <div className="mt-9 max-w-3xl border-l-2 border-accent pl-5 sm:mt-12 sm:pl-7">
+          <h1 className="text-4xl font-semibold leading-[1.08] tracking-[-0.04em] sm:text-5xl lg:text-[4.5rem]">
+            {title} {accent && <span className="text-accent">{accent}</span>}
+          </h1>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-white/90 sm:text-lg">{text}</p>
+        </div>
+      </div>
     </section>
   );
 }

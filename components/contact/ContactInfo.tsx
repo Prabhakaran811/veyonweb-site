@@ -14,7 +14,7 @@ export default function ContactInfo() {
     ...(company.phone ? [{ icon: Phone, label: "Phone", value: company.phone, href: `tel:${company.phone.replace(/\s/g, "")}` }] : []),
   ];
   return (
-    <aside className="relative min-w-0 overflow-hidden rounded-3xl bg-primary p-7 text-white shadow-2xl shadow-primary/20 sm:p-10">
+    <aside className="relative min-w-0 overflow-hidden rounded-xl bg-primary p-7 text-white shadow-sm shadow-primary/20 sm:p-10">
       <div aria-hidden className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
       <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-accent/25 blur-3xl" />
       <div className="relative">
