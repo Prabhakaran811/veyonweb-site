@@ -10,9 +10,16 @@ export const portfolio = {
 export const projects: readonly Project[] = [
   {
     slug: "ced-plant-automation",
+    heroVideo: "/images/projects/ced-plant-automation/hero.mp4",
     title: "CED Plant Automation",
     industry: "Surface treatment & automotive coating",
     summary: "PLC-based control and electrical integration across four CED plants.",
+    cover: {
+      src: "/images/projects/ced-plant-automation/ced-line.webp",
+      alt: "Illustration of a CED coating line with an HMI cabinet, immersion tanks and overhead part carriers",
+      width: 1600,
+      height: 900,
+    },
     delivery: "4 plants",
     statistic: "4 CED plants",
     overview: "CED (cathodic electrodeposition) plant automation was successfully completed across four industrial facilities. The engineering scope focused on PLC-based process control, electrical integration and commissioning.",
@@ -34,6 +41,13 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "zinc-nickel-electroplating",
+    heroVideo: "/images/projects/zinc-nickel-electroplating/hero.mp4",
+    cover: {
+      src: "/images/projects/zinc-nickel-electroplating/cover.webp",
+      alt: "Illustration of an electroplating barrel suspended above a row of process tanks",
+      width: 1600,
+      height: 900,
+    },
     title: "Zinc-Nickel Electroplating",
     industry: "Metal finishing",
     summary: "Integrated plating process control and automated material handling.",
@@ -53,6 +67,13 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "core-shooter-automation",
+    heroVideo: "/images/projects/core-shooter-automation/hero.mp4",
+    cover: {
+      src: "/images/projects/core-shooter-automation/cover.webp",
+      alt: "Illustration of a foundry core shooter with a sand hopper, tooling and HMI cabinet",
+      width: 1600,
+      height: 900,
+    },
     title: "Vertical & Horizontal Core Shooter Automation",
     industry: "Foundry & manufacturing",
     summary: "Machine sequence and operator control across ten core shooter machines.",
@@ -71,6 +92,13 @@ export const projects: readonly Project[] = [
   },
   {
     slug: "automatic-car-wash",
+    heroVideo: "/images/projects/automatic-car-wash/hero.mp4",
+    cover: {
+      src: "/images/projects/automatic-car-wash/cover.webp",
+      alt: "Illustration of an automatic car wash gantry spraying a vehicle",
+      width: 1600,
+      height: 900,
+    },
     title: "Automatic Car Wash Automation",
     industry: "Automotive equipment",
     summary: "Automated washing sequences and coordinated machine control for two machines.",

@@ -19,6 +19,7 @@ export type Project = {
   outcome: string;
   services: readonly string[];
   cover?: ProjectImage;
+  heroVideo?: string;
   galleries?: readonly { label: string; images: readonly ProjectImage[] }[];
 };
 

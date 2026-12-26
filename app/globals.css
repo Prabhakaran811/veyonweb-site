@@ -86,3 +86,21 @@ body { @apply bg-background text-slate-800 antialiased; }
     background: linear-gradient(0deg, #102d24 0%, rgba(10, 34, 25, .86) 100%);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .industrial-backdrop-image {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vey-hero-pan .industrial-backdrop-image img {
+    animation: vey-hero-opening-pan 5s ease-out both;
+    transform-origin: 72% 50%;
+  }
+}
+
+@keyframes vey-hero-opening-pan {
+  from { transform: translateX(3%) scale(1.13); }
+  to { transform: translateX(0) scale(1); }
+}

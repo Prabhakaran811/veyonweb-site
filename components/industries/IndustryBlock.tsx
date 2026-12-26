@@ -3,6 +3,7 @@ import { ArrowRight, Check, X } from "lucide-react";
 import type { Item } from "@/data/services";
 import type { IndustryDetail } from "@/data/industry-details";
 import { Reveal } from "@/components/ui/Reveal";
+import "./industry-scroll.css";
 
 type Props = { item: Omit<Item, "href">; detail: IndustryDetail; index: number };
 
@@ -13,10 +14,10 @@ export default function IndustryBlock({ item, detail, index }: Props) {
     <Reveal>
       <article id={detail.id} className="scroll-mt-36 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:gap-6">
         {/* Visual panel */}
-        <div className={`relative min-w-0 overflow-hidden rounded-3xl bg-primary p-7 text-white shadow-2xl shadow-primary/20 sm:p-10 lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
+        <div className={`industry-scroll-panel relative min-w-0 overflow-hidden rounded-3xl bg-primary p-7 text-white shadow-2xl shadow-primary/20 sm:p-10 lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
           <div aria-hidden className="absolute inset-0 opacity-[0.06] [background-image:linear-gradient(#fff_1px,transparent_1px),linear-gradient(90deg,#fff_1px,transparent_1px)] [background-size:40px_40px]" />
           <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-60 w-60 rounded-full bg-accent/25 blur-3xl" />
-          <Icon aria-hidden strokeWidth={1} className="pointer-events-none absolute -bottom-12 -right-12 h-72 w-72 text-white/[0.06]" />
+          <Icon aria-hidden strokeWidth={1} className="industry-scroll-art pointer-events-none absolute -bottom-12 -right-12 h-72 w-72 text-white/[0.06]" />
           <div className="relative flex h-full min-h-[260px] flex-col">
             <div className="flex items-start justify-between">
               <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-accent text-primary">

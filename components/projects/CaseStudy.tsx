@@ -6,9 +6,12 @@ import { ProjectHero, ProjectLink } from "./Portfolio";
 import { ScopeTimeline } from "./PortfolioMotion";
 import ProjectEnquiry from "./ProjectEnquiry";
 import ProjectGallery from "./ProjectGallery";
+import ProjectProcess from "./ProjectProcess";
+import { getProjectProcess } from "@/data/project-processes";
 
 
 export default function CaseStudy({ project }: { project: Project }) {
+  const process = getProjectProcess(project);
   const relatedServices = serviceGroups.flatMap(({ items }) => items).filter(({ href }) =>
     project.services.some((slug) => href === `/services#${slug}`),
   );
@@ -47,6 +50,7 @@ export default function CaseStudy({ project }: { project: Project }) {
           </aside>
         </div>
       </section>
+      {process && <ProjectProcess {...process} />}
       <section className="vp-copy vp-scope">
         <div className="vp-wrap">
           <header className="vp-sectionHeader"><h2>Engineering scope</h2></header>

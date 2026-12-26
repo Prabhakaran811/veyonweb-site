@@ -1,0 +1,127 @@
+.project-process-scene {
+  display: grid;
+  place-items: center;
+  min-height: clamp(12rem, 30vw, 20rem);
+  overflow: hidden;
+  perspective: 850px;
+  background: radial-gradient(ellipse at center, #265744, #102d24);
+}
+
+.project-process-line {
+  --station: clamp(2.6rem, 12vw, 8rem);
+  --depth: calc(var(--station) * .36);
+  display: flex;
+  gap: calc(var(--station) * .18);
+  padding: calc(var(--station) * .2);
+  background: #386050;
+  box-shadow: 0 0 0 1px #658675;
+  transform: rotateX(54deg) rotateZ(-15deg);
+  transform-style: preserve-3d;
+}
+
+.project-process-block {
+  --top: #7ca595;
+  --front: #4b7363;
+  --side: #315849;
+  position: relative;
+  width: var(--station);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+}
+
+.project-process-block[data-active="true"] {
+  --top: #f2c94c;
+  --front: #a17a24;
+  --side: #70551f;
+}
+
+.project-process-block > span {
+  position: absolute;
+  inset: 0;
+  background: var(--top);
+  transform: translateZ(var(--depth));
+}
+
+.project-process-block > span::after {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  background: repeating-linear-gradient(155deg, #224857 0 10%, #376575 11% 20%);
+  border: 2px solid #183b34;
+}
+
+.project-process-block[data-surface="machine"] > span::after {
+  background: repeating-linear-gradient(90deg, #394b45 0 12%, #62736c 13% 19%);
+}
+
+.project-process-block::before,
+.project-process-block::after {
+  content: "";
+  position: absolute;
+}
+
+.project-process-block::before {
+  bottom: 0;
+  width: 100%;
+  height: var(--depth);
+  background: var(--front);
+  transform-origin: bottom;
+  transform: rotateX(-90deg);
+}
+
+.project-process-block::after {
+  right: 0;
+  width: var(--depth);
+  height: 100%;
+  background: var(--side);
+  transform-origin: right;
+  transform: rotateY(90deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .project-process-scene {
+      view-timeline-name: --project-scene;
+      view-timeline-axis: block;
+    }
+
+    .project-process-line {
+      animation: project-orbit linear both;
+      animation-timeline: --project-scene;
+      animation-range: entry 10% exit 75%;
+    }
+
+    .project-process-line::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: calc(var(--station) * .42);
+      width: calc(var(--station) * .55);
+      height: calc(var(--station) * .42);
+      border: 2px solid #fff2b5;
+      background: #f2c94c;
+      box-shadow: 0 0 12px #f2c94c80;
+      animation: project-carrier linear both;
+      animation-timeline: --project-scene;
+      animation-range: entry 30% exit 65%;
+    }
+  }
+}
+
+@keyframes project-orbit {
+  from { transform: rotateX(64deg) rotateZ(-24deg) scale(.87); }
+  55% { transform: rotateX(54deg) rotateZ(-12deg) scale(1); }
+  to { transform: rotateX(45deg) rotateZ(8deg) scale(.9); }
+}
+
+@keyframes project-carrier {
+  from { transform: translate3d(0, -50%, calc(var(--depth) + 5px)); }
+  to { transform: translate3d(calc(var(--station) * 3.54), -50%, calc(var(--depth) + 5px)); }
+}
+
+.project-process-block[data-surface="press"] > span::after {
+  background: linear-gradient(90deg, #244136 18%, #b4cbc1 18% 82%, #244136 82%);
+}
+
+.project-process-block[data-surface="wash"] > span::after {
+  background: repeating-linear-gradient(90deg, #233f45 0 15%, #6293a0 15% 23%);
+}

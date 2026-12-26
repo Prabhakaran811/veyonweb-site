@@ -191,3 +191,21 @@
   position: relative;
   z-index: 1;
 }
+
+.vp-videoHero .vp-heroGrid {
+  grid-template-columns: minmax(0, 48rem);
+}
+
+.vp-videoHero > .vp-wrap {
+  padding-bottom: 4rem;
+}
+
+.vp-videoHero .industrial-backdrop-overlay {
+  background: linear-gradient(90deg, #0a2219f7, #0a2219cc 58%, #0a22194d);
+}
+
+@media (max-width: 767px) {
+  .vp-videoHero .industrial-backdrop-overlay {
+    background: linear-gradient(105deg, #0a2219f2, #0a2219b8);
+  }
+}

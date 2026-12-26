@@ -1,0 +1,27 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .industry-scroll-panel {
+      animation: industry-panel-tilt linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 90%;
+      will-change: transform;
+    }
+
+    .industry-scroll-art {
+      animation: industry-art-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 90%;
+    }
+  }
+}
+
+@keyframes industry-panel-tilt {
+  from { transform: perspective(1000px) rotateX(9deg) rotateY(-8deg) scale(.96); }
+  45%, 65% { transform: perspective(1000px) rotateX(0) rotateY(0) scale(1); }
+  to { transform: perspective(1000px) rotateX(-6deg) rotateY(5deg) scale(.98); }
+}
+
+@keyframes industry-art-depth {
+  from { transform: translate3d(1rem, 1.25rem, 0) scale(.85); }
+  to { transform: translate3d(-1rem, -1.25rem, 0) scale(1.15); }
+}

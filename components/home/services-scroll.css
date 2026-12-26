@@ -1,0 +1,51 @@
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .home-service-card {
+      --service-tilt: -9deg;
+      view-timeline: --service-card block;
+      animation: service-card-depth linear both;
+      animation-timeline: --service-card;
+      animation-range: entry 0% cover 42%;
+    }
+
+    .home-service-card:nth-child(2) {
+      --service-tilt: 0deg;
+    }
+
+    .home-service-card:nth-child(3) {
+      --service-tilt: 9deg;
+    }
+
+    .home-service-photo {
+      animation: service-photo-depth linear both;
+      animation-timeline: --service-card;
+      animation-range: entry 0% exit 80%;
+    }
+
+    .home-service-compact {
+      animation: service-card-depth linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .home-service-card:focus-within,
+    .home-service-compact:focus-visible {
+      animation: none;
+    }
+  }
+}
+
+@keyframes service-card-depth {
+  from {
+    transform: perspective(950px) translateY(1.5rem) rotateX(14deg) rotateY(var(--service-tilt, 0deg)) scale(.96);
+  }
+
+  to {
+    transform: perspective(950px) translateY(0) rotateX(0) rotateY(0) scale(1);
+  }
+}
+
+@keyframes service-photo-depth {
+  from { transform: translateY(-6%) scale(1.18); }
+  to { transform: translateY(6%) scale(1.18); }
+}

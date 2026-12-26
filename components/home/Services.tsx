@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight, CircuitBoard } from "lucide-react";
 import { serviceGroups } from "@/data/services";
 import { servicePageHref } from "@/data/service-pages";
+import "./services-scroll.css";
 
 const images: Record<string, string> = {
   "industrial-iot": "/images/backgrounds/connected-controls.webp",
@@ -44,9 +45,9 @@ export default function Services() {
 
         <div className="mt-9 grid gap-5 md:grid-cols-3">
           {featured.map(({ href, title, desc, image }) => (
-            <Link key={href} href={href} className="group flex h-full flex-col overflow-hidden rounded-xl border border-primary/15 bg-white transition hover:border-secondary hover:shadow-lg">
-              <div className="relative aspect-[16/10] overflow-hidden bg-primary">
-                <Image src={image!} alt="" fill sizes="(min-width: 1024px) 33vw, (min-width: 768px) 33vw, 100vw" className="object-cover object-right transition-transform duration-500 group-hover:scale-105" />
+            <Link key={href} href={href} className="home-service-card group flex h-full flex-col overflow-clip rounded-xl border border-primary/15 bg-white transition-colors hover:border-secondary hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary">
+              <div className="relative aspect-[16/10] overflow-clip bg-primary">
+                <Image src={image!} alt="" fill sizes="(min-width: 1280px) 400px, (min-width: 768px) 33vw, 100vw" className="home-service-photo object-cover object-right" />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-bold tracking-tight">{title}</h3>
@@ -56,9 +57,9 @@ export default function Services() {
             </Link>
           ))}
         </div>
-        <div className="mt-5 grid gap-px overflow-hidden rounded-xl border border-primary/15 bg-primary/15 md:grid-cols-3">
+        <div className="mt-5 grid gap-3 md:grid-cols-3">
           {supporting.map(({ title, desc, href, icon: Icon }) => (
-            <Link key={href} href={href} className="group flex items-start gap-4 bg-white p-5 text-primary transition hover:bg-background sm:p-6">
+            <Link key={href} href={href} className="home-service-compact group flex items-start gap-4 rounded-xl border border-primary/15 bg-white p-5 text-primary transition-colors hover:border-secondary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-secondary sm:p-6">
               <Icon aria-hidden size={25} className="mt-1 shrink-0 text-secondary" />
               <div className="min-w-0 flex-1">
                 <h3 className="font-bold">{title}</h3>

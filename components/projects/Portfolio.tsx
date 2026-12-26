@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import type { Project } from "@/types";
 import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
+import { getProjectProcess } from "@/data/project-processes";
+import HeroBackgroundVideo from "@/components/ui/HeroBackgroundVideo";
 import "./portfolio.css";
 
 export function ProjectLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
@@ -29,11 +31,13 @@ export function ProjectHero({ title, subtitle, project }: {
   subtitle: string;
   project?: Project;
 }) {
+  const process = project && getProjectProcess(project);
+  const video = project?.heroVideo && project.cover ? { src: project.heroVideo, poster: project.cover.src } : null;
   const lines = project ? [title] : title.split(/(?<=\.)\s+/);
 
   return (
-    <section className={`vp-hero ${project ? "vp-caseHero" : ""}`}>
-      <IndustrialBackdrop scene="factory" preload={!project?.cover} />
+    <section className={`vp-hero ${project ? "vp-caseHero" : ""} ${video ? "vp-videoHero" : ""}`}>
+      {video ? <HeroBackgroundVideo {...video} /> : <IndustrialBackdrop scene="factory" preload={!project?.cover} />}
       <div className="vp-wrap">
         <nav aria-label="Breadcrumb" className="vp-crumbs">
           <Link href="/">Home</Link><span aria-hidden="true">/</span>
@@ -50,7 +54,7 @@ export function ProjectHero({ title, subtitle, project }: {
             </h1>
             <p className="vp-heroSummary vp-enter">{subtitle}</p>
           </div>
-          {project?.cover && (
+          {project?.cover && !video && (
             <div className="vp-heroArt">
               <Image {...project.cover} alt={project.cover.alt} preload sizes="(min-width: 1024px) 45vw, 90vw" className="vp-cover" />
             </div>
@@ -59,7 +63,10 @@ export function ProjectHero({ title, subtitle, project }: {
         <a className="vp-scrollLink" href={project ? "#project-overview" : "#case-studies"}>
           <span><ArrowDown aria-hidden size={18} /></span>{project ? "Read the case study" : "Explore the case studies"}
         </a>
-        <p className="mt-3 text-xs text-white/70">Illustrative industrial background</p>
+        {process && (
+          <a href={`#${process.id}`} className="ml-4 inline-flex min-h-11 items-center font-semibold text-accent underline underline-offset-4">Explore the 3D process</a>
+        )}
+        <p className="mt-3 text-xs text-white/70">{video ? "Animated project illustration" : project?.cover ? "Illustrative project rendering and industrial background" : "Illustrative industrial background"}</p>
       </div>
     </section>
   );
@@ -86,6 +93,7 @@ export function Showcase({ projects }: { projects: readonly Project[] }) {
               <p className="vp-kicker vp-reveal">{project.industry}</p>
               <h3 className="vp-reveal">{project.title}</h3>
               <p className="vp-reveal">{project.summary}</p>
+              {project.cover && <p className="text-sm text-slate-600">Illustrative project rendering</p>}
               <ProjectLink href={`/projects/${project.slug}`}>View case study<span className="sr-only"> — {project.title}</span></ProjectLink>
             </div>
           </article>

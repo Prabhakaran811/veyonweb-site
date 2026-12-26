@@ -7,12 +7,13 @@ type PageHeroProps = {
   accent?: string;
   text: string;
   background?: IndustrialBackground;
+  animateBackground?: boolean;
   parent?: { href: string; label: string };
 };
 
-export default function PageHero({ crumb, title, accent, text, parent, background = "connected" }: PageHeroProps) {
+export default function PageHero({ crumb, title, accent, text, parent, background = "connected", animateBackground = false }: PageHeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-primary text-white">
+    <section className={`relative isolate overflow-hidden bg-primary text-white ${animateBackground ? "vey-hero-pan" : ""}`}>
       <IndustrialBackdrop scene={background} />
       <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-36 lg:px-8">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-white/75">

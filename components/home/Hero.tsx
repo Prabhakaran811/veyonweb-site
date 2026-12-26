@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight, CircuitBoard, Cpu, Wifi } from "lucide-react";
-import IndustrialBackdrop from "@/components/ui/IndustrialBackdrop";
+import HeroBackgroundVideo from "@/components/ui/HeroBackgroundVideo";
 
 const quickLinks = [
   { title: "PLC & SCADA", href: "/services/plc-automation", icon: Cpu },
@@ -11,8 +11,8 @@ const quickLinks = [
 export default function Hero({ showProjects }: { showProjects: boolean }) {
   return (
     <section className="relative isolate overflow-hidden bg-primary text-white">
-      <IndustrialBackdrop scene="factory" />
-      <div className="relative mx-auto max-w-7xl px-4 pb-9 pt-28 sm:px-6 sm:pt-36 lg:px-8 lg:pt-40">
+      <HeroBackgroundVideo src="/images/backgrounds/factory-robot.mp4" poster="/images/backgrounds/factory-robot.webp" />
+      <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 sm:pt-36 lg:px-8 lg:pt-40">
         <div className="flex min-h-[475px] max-w-3xl flex-col justify-center pb-8 lg:min-h-[490px]">
           <p className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent sm:text-sm">
             <span aria-hidden className="h-0.5 w-8 bg-accent" /> VEYON Automation &amp; IIoT

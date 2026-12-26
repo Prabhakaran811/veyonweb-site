@@ -13,6 +13,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           ) : <ProjectArtwork index={index} />}
         </div>
       </div>
+      {project.cover && <p className="mt-2 text-xs text-slate-600">Illustrative project rendering</p>}
       <p className="mt-4 text-sm font-semibold text-secondary">{project.industry}</p>
       <h3 className="mb-2 mt-1 text-xl font-bold tracking-tight text-primary">{project.title}</h3>
       <p className="mb-3 text-sm leading-relaxed text-slate-700">{project.summary}</p>
